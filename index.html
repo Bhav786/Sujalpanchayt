@@ -8,7 +8,10 @@
         :root { --primary: #1b5e20; --secondary: #2e7d32; --accent: #ff8f00; --bg: #f4f7f5; --card-bg: #ffffff; --text: #1f2937; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
         body { background-color: var(--bg); color: var(--text); padding-bottom: 40px; }
-        header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 20px 16px 26px 16px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); text-align: center; }
+        header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 16px 16px 26px 16px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); text-align: center; }
+        .lang-bar { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 10px; }
+        .lang-btn { background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.5); padding: 4px 10px; border-radius: 14px; font-size: 12px; font-weight: bold; cursor: pointer; }
+        .lang-btn.active { background: #ffffff; color: var(--primary); }
         header h1 { font-size: 22px; margin-bottom: 4px; }
         header p { font-size: 13px; opacity: 0.95; }
         .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 12px; font-size: 11px; margin-top: 6px; }
@@ -36,12 +39,17 @@
 <body>
 
 <header>
-    <h1>सुजल नागरिक, सफल पंचायत</h1>
-    <p>ग्रुप ग्रामपंचायत आरे-बुद्रुक (ता. रोहा, जि. रायगड)</p>
-    <span class="badge">LGD Code: 259299 | ६ गावे (एकूण लोकसंख्या: २२९२)</span>
+    <div class="lang-bar">
+        <button type="button" id="btn-mr" class="lang-btn active" onclick="changeLanguage('mr')">मराठी</button>
+        <button type="button" id="btn-hi" class="lang-btn" onclick="changeLanguage('hi')">हिंदी</button>
+        <button type="button" id="btn-en" class="lang-btn" onclick="changeLanguage('en')">English</button>
+    </div>
+    <h1 id="appTitle">सुजल नागरिक, सफल पंचायत</h1>
+    <p id="appSub">ग्रुप ग्रामपंचायत आरे-बुद्रुक (ता. रोहा, जि. रायगड)</p>
+    <span class="badge" id="appBadge">LGD Code: 259299 | ६ गावे (एकूण लोकसंख्या: २२९२)</span>
 </header>
 
-<div class="ticker-box">
+<div class="ticker-box" id="noticeTicker">
     📢 महत्त्वाची सूचना: आपल्या गावातील पाणी, रस्ते किंवा स्वच्छतेबाबत तक्रार नोंदवण्यासाठी 'समस्या नोंदवा' वर क्लिक करा.
 </div>
 
@@ -49,40 +57,40 @@
     <div class="grid">
         <div class="card" onclick="openSection('secComplaint')">
             <span class="icon">📝</span>
-            <h3>समस्या नोंदवा</h3>
-            <p>पाणी, रस्ते, वीज तक्रार</p>
+            <h3 id="btn1Title">समस्या नोंदवा</h3>
+            <p id="btn1Sub">पाणी, रस्ते, वीज तक्रार</p>
         </div>
         <div class="card" onclick="openSection('secReps')">
             <span class="icon">👥</span>
-            <h3>ग्रामपंचायत पदाधिकारी</h3>
-            <p>सरपंच, सचिव व सदस्य संपर्क</p>
+            <h3 id="btn2Title">ग्रामपंचायत पदाधिकारी</h3>
+            <p id="btn2Sub">सरपंच, सचिव व सदस्य संपर्क</p>
         </div>
         <div class="card" onclick="openSection('secWorks')">
             <span class="icon">🏗️</span>
-            <h3>विकासकामे व निधी</h3>
-            <p>ई-ग्रामस्वराज अहवाल</p>
+            <h3 id="btn3Title">विकासकामे व निधी</h3>
+            <p id="btn3Sub">ई-ग्रामस्वराज अहवाल</p>
         </div>
         <div class="card" onclick="openSection('secVillages')">
             <span class="icon">🏘️</span>
-            <h3>ग्रामपंचायत माहिती</h3>
-            <p>६ गावे व आपत्कालीन नंबर</p>
+            <h3 id="btn4Title">ग्रामपंचायत माहिती</h3>
+            <p id="btn4Sub">६ गावे व आपत्कालीन नंबर</p>
         </div>
     </div>
 
     <!-- १. तक्रार नोंदणी विभाग -->
     <div id="secComplaint" class="section-box active">
         <div class="section-header">
-            <h3>📝 गावातील समस्या नोंदवा</h3>
+            <h3 id="sec1Header">📝 गावातील समस्या नोंदवा</h3>
             <button type="button" class="close-btn" onclick="closeAll()">✖ बंद करा</button>
         </div>
-        <p style="font-size:13px; margin-bottom:10px;">तुमच्या वाडीतील किंवा गावातील पाणी, रस्ता, पथदिवे अथवा स्वच्छतेची समस्या फोटोसह नोंदवा.</p>
-        <a href="https://google.com" class="action-btn">तक्रार फॉर्म उघडा (समस्या नोंदवा)</a>
+        <p id="sec1Desc" style="font-size:13px; margin-bottom:10px;">तुमच्या वाडीतील किंवा गावातील पाणी, रस्ता, पथदिवे अथवा स्वच्छतेची समस्या फोटोसह नोंदवा. (टीप: फोटो जोडण्यासाठी Gmail लॉगिन आवश्यक राहील).</p>
+        <a href="https://google.com" class="action-btn" id="formLinkBtn">तक्रार फॉर्म उघडा (समस्या नोंदवा)</a>
     </div>
 
     <!-- २. ग्रामपंचायत पदाधिकारी व थेट संपर्क -->
     <div id="secReps" class="section-box">
         <div class="section-header">
-            <h3>👥 ग्रामपंचायत पदाधिकारी व संपर्क</h3>
+            <h3 id="sec2Header">👥 ग्रामपंचायत पदाधिकारी व संपर्क</h3>
             <button type="button" class="close-btn" onclick="closeAll()">✖ बंद करा</button>
         </div>
 
@@ -91,7 +99,7 @@
             मोबाईल: 88062 77060
             <div class="btn-row">
                 <a href="tel:8806277060" class="mini-btn">📞 कॉल करा</a>
-                <a href="https://wa.me" class="mini-btn wa-btn">💬 WhatsApp</a>
+                <a href="https://whatsapp.com" class="mini-btn wa-btn">💬 WhatsApp</a>
                 <a href="mailto:rajendramalekar274@gmail.com" class="mini-btn">✉️ ईमेल</a>
             </div>
         </div>
@@ -101,7 +109,7 @@
             मोबाईल: 89833 74545
             <div class="btn-row">
                 <a href="tel:8983374545" class="mini-btn">📞 कॉल करा</a>
-                <a href="https://wa.me" class="mini-btn wa-btn">💬 WhatsApp</a>
+                <a href="https://whatsapp.com" class="mini-btn wa-btn">💬 WhatsApp</a>
                 <a href="mailto:priyakunde23@gmail.com" class="mini-btn">✉️ ईमेल</a>
             </div>
         </div>
@@ -111,7 +119,7 @@
             मोबाईल: 90491 44448
             <div class="btn-row">
                 <a href="tel:9049144448" class="mini-btn">📞 कॉल करा</a>
-                <a href="https://wa.me" class="mini-btn wa-btn">💬 WhatsApp</a>
+                <a href="https://whatsapp.com" class="mini-btn wa-btn">💬 WhatsApp</a>
                 <a href="mailto:mangeshp@gmail.com" class="mini-btn">✉️ ईमेल</a>
             </div>
         </div>
@@ -121,7 +129,7 @@
             मोबाईल: 74473 47738
             <div class="btn-row">
                 <a href="tel:7447347738" class="mini-btn">📞 कॉल करा</a>
-                <a href="https://wa.me" class="mini-btn wa-btn">💬 WhatsApp</a>
+                <a href="https://whatsapp.com" class="mini-btn wa-btn">💬 WhatsApp</a>
                 <a href="mailto:chetanshinde@gmail.com" class="mini-btn">✉️ ईमेल</a>
             </div>
         </div>
@@ -131,7 +139,7 @@
             मोबाईल: 81493 53329
             <div class="btn-row">
                 <a href="tel:8149353329" class="mini-btn">📞 कॉल करा</a>
-                <a href="https://wa.me" class="mini-btn wa-btn">💬 WhatsApp</a>
+                <a href="https://whatsapp.com" class="mini-btn wa-btn">💬 WhatsApp</a>
                 <a href="mailto:atishmalekar@gmail.com" class="mini-btn">✉️ ईमेल</a>
             </div>
         </div>
@@ -140,46 +148,19 @@
     <!-- ३. विकासकामे व निधी विभाग -->
     <div id="secWorks" class="section-box">
         <div class="section-header">
-            <h3>🏗️ विकासकामे व निधी अहवाल</h3>
+            <h3 id="sec3Header">🏗️ विकासकामे व निधी अहवाल</h3>
             <button type="button" class="close-btn" onclick="closeAll()">✖ बंद करा</button>
         </div>
-        <p style="font-size:13px; margin-bottom:10px;">ग्रुप ग्रामपंचायत आरे-बुद्रुक (LGD: 259299) चा १५ वा वित्त आयोग निधी व मंजूर कामांचा अधिकृत तपशील खालील पोर्टलवर पहा:</p>
-        <a href="https://egramswaraj.gov.in" class="action-btn">eGramSwaraj अधिकृत अहवाल पहा</a>
+        <p id="sec3Desc" style="font-size:13px; margin-bottom:10px;">ग्रुप ग्रामपंचायत आरे-बुद्रुक (LGD: 259299) चा १५ वा वित्त आयोग निधी व मंजूर कामांचा अधिकृत तपशील खालील पोर्टलवर पहा:</p>
+        <a href="https://egramswaraj.gov.in" class="action-btn" id="egramBtn">eGramSwaraj अधिकृत अहवाल पहा</a>
     </div>
 
     <!-- ४. ६ गावे व आपत्कालीन संपर्क -->
     <div id="secVillages" class="section-box">
         <div class="section-header">
-            <h3>🏘️ ग्रामपंचायत कार्यक्षेत्र व संपर्क</h3>
+            <h3 id="sec4Header">🏘️ ग्रामपंचायत कार्यक्षेत्र व संपर्क</h3>
             <button type="button" class="close-btn" onclick="closeAll()">✖ बंद करा</button>
         </div>
         <table>
             <tr><th>गावाचे नाव</th><th>LGD कोड</th><th>लोकसंख्या</th></tr>
-            <tr><td>आरे बुद्रुक</td><td>554292</td><td>४७८</td></tr>
-            <tr><td>आरे खुर्द</td><td>554291</td><td>५९०</td></tr>
-            <tr><td>कुंभोशी</td><td>554293</td><td>३२९</td></tr>
-            <tr><td>पांगळोली</td><td>554306</td><td>१९२</td></tr>
-            <tr><td>तळवली तर्फ घोसाळे</td><td>554304</td><td>९९</td></tr>
-            <tr><td>उसर</td><td>554305</td><td>६०४</td></tr>
-        </table>
-        <div class="info-item" style="margin-top:12px;">
-            <b>📞 पंचायत समिती, रोहा:</b> <a href="tel:02194234907">02194-234907</a><br>
-            <b>🚑 रुग्णवाहिका (Ambulance):</b> <a href="tel:108">108</a> | <b>🚓 पोलीस:</b> <a href="tel:112">112</a>
-        </div>
-    </div>
-</div>
-
-<script>
-    function openSection(id) {
-        closeAll();
-        document.getElementById(id).classList.add('active');
-    }
-    function closeAll() {
-        var secs = document.getElementsByClassName('section-box');
-        for (var i = 0; i < secs.length; i++) {
-            secs[i].classList.remove('active');
-        }
-    }
-</script>
-</body>
-</html>
+            
