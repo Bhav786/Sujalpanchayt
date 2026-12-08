@@ -7,7 +7,7 @@
     <style>
         :root { --primary: #1b5e20; --secondary: #2e7d32; --accent: #ff8f00; --danger: #c62828; --bg: #f4f7f5; --card-bg: #ffffff; --text: #1f2937; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
-        body { background-color: var(--bg); color: var(--text); padding-bottom: 40px; }
+        body { background-color: var(--bg); color: var(--text); padding-bottom: 50px; }
         header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 16px 16px 26px 16px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); text-align: center; }
         .lang-bar { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 10px; }
         .lang-btn { background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.5); padding: 4px 10px; border-radius: 14px; font-size: 12px; font-weight: bold; cursor: pointer; }
@@ -18,22 +18,26 @@
         .ticker-box { background: #fff8e1; border-left: 5px solid var(--accent); margin: -14px 16px 18px 16px; padding: 10px 14px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); font-size: 13px; font-weight: 600; color: #5d4037; }
         .container { padding: 0 16px; max-width: 500px; margin: auto; }
         .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
-        .card { background: var(--card-bg); padding: 16px 10px; border-radius: 16px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.06); cursor: pointer; border: 1px solid #e5e7eb; }
+        .card { background: var(--card-bg); padding: 16px 10px; border-radius: 16px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.06); cursor: pointer; border: 1px solid #e5e7eb; transition: transform 0.1s; }
+        .card:active { transform: scale(0.97); }
         .card.full-width { grid-column: span 2; background: #e8f5e9; border: 1px solid #a5d6a7; }
         .card.alert-card { grid-column: span 2; background: #ffebee; border: 1px solid #ef9a9a; }
         .card.alert-card h3 { color: var(--danger); }
+        .card.market-card { grid-column: span 2; background: #fff3e0; border: 1px solid #ffcc80; }
+        .card.market-card h3 { color: #e65100; }
         .card.feedback-card { grid-column: span 2; background: #ede7f6; border: 1px solid #b39ddb; }
         .card.feedback-card h3 { color: #4527a0; }
         .icon { font-size: 30px; margin-bottom: 6px; display: block; }
         .card h3 { font-size: 15px; color: var(--primary); margin-bottom: 3px; }
         .card p { font-size: 11px; color: #4b5563; }
-        .section-box { background: var(--card-bg); padding: 16px; border-radius: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.06); display: none; margin-bottom: 16px; }
+        .section-box { background: var(--card-bg); padding: 16px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: none; margin-bottom: 16px; border: 1px solid #e0e0e0; }
         .section-box.active { display: block; }
         .section-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 12px; }
-        .close-btn { background: #e5e7eb; border: none; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
+        .close-btn { background: #e5e7eb; border: none; padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
         .info-item { background: #f9fafb; padding: 12px; border-radius: 10px; margin-bottom: 10px; border-left: 4px solid var(--secondary); font-size: 13px; line-height: 1.6; }
         .danger-item { background: #fff5f5; border-left: 4px solid var(--danger); }
         .weather-item { background: #e3f2fd; border-left: 4px solid #1565c0; }
+        .market-item { background: #fff8e1; border-left: 4px solid #ef6c00; }
         .compass-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
         .compass-box { background: #f1f8e9; padding: 10px; border-radius: 10px; border: 1px solid #c5e1a5; font-size: 12px; }
         .compass-box b { color: var(--primary); display: block; font-size: 13px; margin-bottom: 2px; }
@@ -69,55 +73,75 @@
 </header>
 
 <div class="ticker-box" id="noticeTicker">
-    📢 महत्त्वाची सूचना: प्रत्येक गावाची मतदार यादी पाहण्यासाठी 'निवडणूक व मतदान' निवडा, आणि ॲपमधील बिघाड कळवण्यासाठी सर्वात खाली 'अभिप्राय' वापरा.
+    📢 महत्त्वाची सूचना: खालील कोणत्याही बटनावर क्लिक करा—त्याची सविस्तर माहिती लगेच खाली उघडेल.
 </div>
 
 <div class="container">
     <div class="grid">
+        <!-- १. आपत्कालीन व दैनंदिन सेवा -->
         <div class="card alert-card" onclick="openSection('secUtilities')">
             <span class="icon">🚨</span>
             <h3 id="btnUtilTitle">आपत्कालीन व दैनंदिन सेवा (पाणी, वीज, आग, हवामान)</h3>
             <p id="btnUtilSub">पाणी सोडण्याची वेळ, वायरमन, फायर ब्रिगेड (रोहा) व हवामान सतर्कता</p>
         </div>
 
+        <!-- २. ग्राम-बाजार (नवीन) -->
+        <div class="card market-card" onclick="openSection('secMarket')">
+            <span class="icon">🛍️</span>
+            <h3 id="btnMarketTitle">ग्राम-बाजार व घरपोच सेवा (Free Delivery)</h3>
+            <p id="btnMarketSub">हॉटेल, वडापाव गाडी, किराणा, मेडिकल व स्थानिक व्यवसाय</p>
+        </div>
+
+        <!-- ३. शासकीय सेवा व ॲप्स -->
         <div class="card full-width" onclick="openSection('secGovApps')">
             <span class="icon">🏛️</span>
             <h3 id="btnGovTitle">शासकीय सेवा व ॲप्स (शेतकरी व नागरिक)</h3>
             <p id="btnGovSub">७/१२ उतारा, PM-Kisan, MahaDBT, आपले सरकार, डिजीलॉकर</p>
         </div>
 
+        <!-- ४. ग्रामपंचायत नकाशा -->
         <div class="card" onclick="openSection('secMap')">
             <span class="icon">🗺️</span>
             <h3 id="btnMapTitle">ग्रामपंचायत नकाशा</h3>
             <p id="btnMapSub">चतुःसीमा (उत्तर-दक्षिण) व नकाशा</p>
         </div>
+
+        <!-- ५. समस्या नोंदवा -->
         <div class="card" onclick="openSection('secComplaint')">
             <span class="icon">📝</span>
             <h3 id="btn1Title">समस्या नोंदवा</h3>
             <p id="btn1Sub">पाणी, रस्ते, वीज तक्रार</p>
         </div>
+
+        <!-- ६. ग्रामपंचायत पदाधिकारी -->
         <div class="card" onclick="openSection('secReps')">
             <span class="icon">👥</span>
             <h3 id="btn2Title">ग्रामपंचायत पदाधिकारी</h3>
             <p id="btn2Sub">सरपंच, सचिव व सदस्य संपर्क</p>
         </div>
+
+        <!-- ७. निवडणूक व मतदार यादी -->
         <div class="card" onclick="openSection('secElection')">
             <span class="icon">🗳️</span>
             <h3 id="btnElecTitle">निवडणूक व मतदार यादी</h3>
             <p id="btnElecSub">६ गावांची मतदार यादी, बूथ व निकाल</p>
         </div>
+
+        <!-- ८. विकासकामे व निधी -->
         <div class="card" onclick="openSection('secWorks')">
             <span class="icon">🏗️</span>
             <h3 id="btn3Title">विकासकामे व निधी</h3>
             <p id="btn3Sub">ई-ग्रामस्वराज व मेरी पंचायत</p>
         </div>
+
+        <!-- ९. ६ गावे व संपर्क -->
         <div class="card" onclick="openSection('secVillages')">
             <span class="icon">🏘️</span>
             <h3 id="btn4Title">६ गावे व संपर्क</h3>
             <p id="btn4Sub">लोकसंख्या व आपत्कालीन नंबर</p>
         </div>
 
-        <!-- सर्वात शेवटचे बटण: ॲप अभिप्राय आणि तांत्रिक दुरुस्ती -->
+        <!-- १०. ॲप अभिप्राय आणि तांत्रिक दुरुस्ती -->
         <div class="card feedback-card" onclick="openSection('secFeedback')">
             <span class="icon">🛠️</span>
             <h3 id="btnFeedTitle">ॲप अभिप्राय व तांत्रिक दुरुस्ती (Feedback)</h3>
@@ -125,19 +149,4 @@
         </div>
     </div>
 
-    <!-- १. निवडणूक व प्रत्येक गावाची मतदार यादी -->
-    <div id="secElection" class="section-box active">
-        <div class="section-header">
-            <h3 id="secElecHeader">🗳️ ग्रामपंचायत निवडणूक व मतदार यादी</h3>
-            <button type="button" class="close-btn" onclick="closeAll()">✖ बंद करा</button>
-        </div>
-
-        <div class="stat-grid">
-            <div class="stat-box"><span>मागील निवडणूक</span><b>डिसेंबर २०२२</b></div>
-            <div class="stat-box"><span>पुढील अपेक्षित निवडणूक</span><b>२०२७ (मुदत समाप्ती)</b></div>
-            <div class="stat-box"><span>एकूण मतदान केंद्रे (Booths)</span><b>तपशील अपडेट करणे</b></div>
-            <div class="stat-box"><span>एकूण मतदानाची टक्केवारी</span><b>-- % (अपडेट करणे)</b></div>
-        </div>
-
-        <div class="cat-title">📑 प्रत्येक गावाची स्वतंत्र मतदार यादी (Voter List)</div>
-        
+    
