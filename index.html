@@ -22,6 +22,8 @@
         .card.full-width { grid-column: span 2; background: #e8f5e9; border: 1px solid #a5d6a7; }
         .card.alert-card { grid-column: span 2; background: #ffebee; border: 1px solid #ef9a9a; }
         .card.alert-card h3 { color: var(--danger); }
+        .card.feedback-card { grid-column: span 2; background: #ede7f6; border: 1px solid #b39ddb; }
+        .card.feedback-card h3 { color: #4527a0; }
         .icon { font-size: 30px; margin-bottom: 6px; display: block; }
         .card h3 { font-size: 15px; color: var(--primary); margin-bottom: 3px; }
         .card p { font-size: 11px; color: #4b5563; }
@@ -67,12 +69,11 @@
 </header>
 
 <div class="ticker-box" id="noticeTicker">
-    📢 सतर्कता सूचना: पाणीपुरवठा वेळापत्रक, वायरमन संपर्क, फायर ब्रिगेड (रोहा) व हवामान अंदाजासाठी खालील 'आपत्कालीन व दैनंदिन सेवा' उघडा.
+    📢 महत्त्वाची सूचना: प्रत्येक गावाची मतदार यादी पाहण्यासाठी 'निवडणूक व मतदान' निवडा, आणि ॲपमधील बिघाड कळवण्यासाठी सर्वात खाली 'अभिप्राय' वापरा.
 </div>
 
 <div class="container">
     <div class="grid">
-        <!-- नवीन अतिमहत्त्वाचे बटण: पाणी, वीज, आग व हवामान सतर्कता -->
         <div class="card alert-card" onclick="openSection('secUtilities')">
             <span class="icon">🚨</span>
             <h3 id="btnUtilTitle">आपत्कालीन व दैनंदिन सेवा (पाणी, वीज, आग, हवामान)</h3>
@@ -102,8 +103,8 @@
         </div>
         <div class="card" onclick="openSection('secElection')">
             <span class="icon">🗳️</span>
-            <h3 id="btnElecTitle">निवडणूक व मतदान</h3>
-            <p id="btnElecSub">निवडणूक निकाल, बूथ व टक्केवारी</p>
+            <h3 id="btnElecTitle">निवडणूक व मतदार यादी</h3>
+            <p id="btnElecSub">६ गावांची मतदार यादी, बूथ व निकाल</p>
         </div>
         <div class="card" onclick="openSection('secWorks')">
             <span class="icon">🏗️</span>
@@ -115,31 +116,28 @@
             <h3 id="btn4Title">६ गावे व संपर्क</h3>
             <p id="btn4Sub">लोकसंख्या व आपत्कालीन नंबर</p>
         </div>
+
+        <!-- सर्वात शेवटचे बटण: ॲप अभिप्राय आणि तांत्रिक दुरुस्ती -->
+        <div class="card feedback-card" onclick="openSection('secFeedback')">
+            <span class="icon">🛠️</span>
+            <h3 id="btnFeedTitle">ॲप अभिप्राय व तांत्रिक दुरुस्ती (Feedback)</h3>
+            <p id="btnFeedSub">ॲपमध्ये काही बिघाड असल्यास किंवा नवीन सुधारणा सुचवण्यासाठी येथे संपर्क करा</p>
+        </div>
     </div>
 
-    <!-- नवीन विभाग: पाणी, वीज, अग्निशमन दल व हवामान सतर्कता -->
-    <div id="secUtilities" class="section-box active">
+    <!-- १. निवडणूक व प्रत्येक गावाची मतदार यादी -->
+    <div id="secElection" class="section-box active">
         <div class="section-header">
-            <h3 id="secUtilHeader">🚨 पाणी, वीज, आग व हवामान सतर्कता</h3>
+            <h3 id="secElecHeader">🗳️ ग्रामपंचायत निवडणूक व मतदार यादी</h3>
             <button type="button" class="close-btn" onclick="closeAll()">✖ बंद करा</button>
         </div>
 
-        <div class="cat-title">💧 पाणीपुरवठा वेळापत्रक व जलसुरक्षक</div>
-        <div class="info-item">
-            <b>पाणी सोडण्याची वेळ:</b> सकाळी ०७:०० ते ०९:०० / संध्याकाळी ०५:०० ते ०७:०० *(वेळेत बदल झाल्यास येथे अपडेट होईल)*<br>
-            <b>जलसुरक्षक / पाणी सोडणारे कर्मचारी:</b> नाव व नंबर लवकरच अपडेट होईल<br>
-            <span style="font-size:12px; color:#555;">*पाणीपुरवठा बंद असल्यास ग्रामपंचायत सचिव (89833 74545) यांच्याशी संपर्क साधावा.</span>
+        <div class="stat-grid">
+            <div class="stat-box"><span>मागील निवडणूक</span><b>डिसेंबर २०२२</b></div>
+            <div class="stat-box"><span>पुढील अपेक्षित निवडणूक</span><b>२०२७ (मुदत समाप्ती)</b></div>
+            <div class="stat-box"><span>एकूण मतदान केंद्रे (Booths)</span><b>तपशील अपडेट करणे</b></div>
+            <div class="stat-box"><span>एकूण मतदानाची टक्केवारी</span><b>-- % (अपडेट करणे)</b></div>
         </div>
 
-        <div class="cat-title">⚡ वीजपुरवठा खंडित झाल्यास (वायरमन व महावितरण)</div>
-        <div class="info-item">
-            <b>स्थानिक वायरमन (MSEB रोहा विभाग):</b> नाव व नंबर लवकरच अपडेट होईल<br>
-            <b>महावितरण २४x७ टोल-फ्री तक्रार:</b> 1912 / 1800-233-3435
-            <div class="btn-row">
-                <a href="tel:1912" class="mini-btn">📞 1912 वर कॉल करा</a>
-                <a href="tel:18002333435" class="mini-btn">📞 1800-233-3435</a>
-                <a href="tel:02250897100" class="mini-btn">📲 मिस्ड कॉल (वीज तक्रार)</a>
-            </div>
-        </div>
-
+        <div class="cat-title">📑 प्रत्येक गावाची स्वतंत्र मतदार यादी (Voter List)</div>
         
