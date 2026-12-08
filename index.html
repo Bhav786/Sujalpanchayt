@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>सुजल नागरिक, सफल पंचायत</title>
     <style>
-        :root { --primary: #1b5e20; --secondary: #2e7d32; --accent: #ff8f00; --bg: #f4f7f5; --card-bg: #ffffff; --text: #1f2937; }
+        :root { --primary: #1b5e20; --secondary: #2e7d32; --accent: #ff8f00; --danger: #c62828; --bg: #f4f7f5; --card-bg: #ffffff; --text: #1f2937; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
         body { background-color: var(--bg); color: var(--text); padding-bottom: 40px; }
         header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 16px 16px 26px 16px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); text-align: center; }
@@ -20,6 +20,8 @@
         .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
         .card { background: var(--card-bg); padding: 16px 10px; border-radius: 16px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.06); cursor: pointer; border: 1px solid #e5e7eb; }
         .card.full-width { grid-column: span 2; background: #e8f5e9; border: 1px solid #a5d6a7; }
+        .card.alert-card { grid-column: span 2; background: #ffebee; border: 1px solid #ef9a9a; }
+        .card.alert-card h3 { color: var(--danger); }
         .icon { font-size: 30px; margin-bottom: 6px; display: block; }
         .card h3 { font-size: 15px; color: var(--primary); margin-bottom: 3px; }
         .card p { font-size: 11px; color: #4b5563; }
@@ -28,6 +30,8 @@
         .section-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 12px; }
         .close-btn { background: #e5e7eb; border: none; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
         .info-item { background: #f9fafb; padding: 12px; border-radius: 10px; margin-bottom: 10px; border-left: 4px solid var(--secondary); font-size: 13px; line-height: 1.6; }
+        .danger-item { background: #fff5f5; border-left: 4px solid var(--danger); }
+        .weather-item { background: #e3f2fd; border-left: 4px solid #1565c0; }
         .compass-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
         .compass-box { background: #f1f8e9; padding: 10px; border-radius: 10px; border: 1px solid #c5e1a5; font-size: 12px; }
         .compass-box b { color: var(--primary); display: block; font-size: 13px; margin-bottom: 2px; }
@@ -42,6 +46,7 @@
         .cat-title { font-size: 13px; font-weight: bold; color: #e65100; margin: 12px 0 6px 0; text-transform: uppercase; }
         .btn-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
         .mini-btn { display: inline-block; background: #e8f5e9; color: var(--primary); padding: 5px 10px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 12px; border: 1px solid #c8e6c9; }
+        .red-btn { background: #ffebee; color: var(--danger); border-color: #ffcdd2; }
         .wa-btn { background: #e0f2f1; color: #00695c; border-color: #b2dfdb; }
         table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
         th, td { border-bottom: 1px solid #e5e7eb; padding: 8px 4px; text-align: left; }
@@ -62,11 +67,18 @@
 </header>
 
 <div class="ticker-box" id="noticeTicker">
-    📢 महत्त्वाची सूचना: गावाचा नकाशा, चतुःसीमा, निवडणूक माहिती आणि शासकीय सेवांसाठी खालील पर्याय निवडा.
+    📢 सतर्कता सूचना: पाणीपुरवठा वेळापत्रक, वायरमन संपर्क, फायर ब्रिगेड (रोहा) व हवामान अंदाजासाठी खालील 'आपत्कालीन व दैनंदिन सेवा' उघडा.
 </div>
 
 <div class="container">
     <div class="grid">
+        <!-- नवीन अतिमहत्त्वाचे बटण: पाणी, वीज, आग व हवामान सतर्कता -->
+        <div class="card alert-card" onclick="openSection('secUtilities')">
+            <span class="icon">🚨</span>
+            <h3 id="btnUtilTitle">आपत्कालीन व दैनंदिन सेवा (पाणी, वीज, आग, हवामान)</h3>
+            <p id="btnUtilSub">पाणी सोडण्याची वेळ, वायरमन, फायर ब्रिगेड (रोहा) व हवामान सतर्कता</p>
+        </div>
+
         <div class="card full-width" onclick="openSection('secGovApps')">
             <span class="icon">🏛️</span>
             <h3 id="btnGovTitle">शासकीय सेवा व ॲप्स (शेतकरी व नागरिक)</h3>
@@ -105,49 +117,29 @@
         </div>
     </div>
 
-    <!-- नवीन विभाग: ग्रामपंचायत नकाशा आणि चतुःसीमा -->
-    <div id="secMap" class="section-box active">
+    <!-- नवीन विभाग: पाणी, वीज, अग्निशमन दल व हवामान सतर्कता -->
+    <div id="secUtilities" class="section-box active">
         <div class="section-header">
-            <h3 id="secMapHeader">🗺️ ग्रामपंचायत नकाशा व चतुःसीमा</h3>
+            <h3 id="secUtilHeader">🚨 पाणी, वीज, आग व हवामान सतर्कता</h3>
             <button type="button" class="close-btn" onclick="closeAll()">✖ बंद करा</button>
         </div>
 
-        <div class="cat-title">🧭 गावाच्या चारही दिशांच्या सीमा (आरे खुर्द व बुद्रुक परिसर)</div>
-        <div class="compass-grid">
-            <div class="compass-box">
-                <b>⬆️ उत्तर व ईशान्य (North)</b>
-                शेणवई (३.५ कि.मी.) व झोळंबे (१.५ कि.मी.)
-            </div>
-            <div class="compass-box">
-                <b>⬇️ दक्षिण व आग्नेय (South)</b>
-                उसर (१.५ कि.मी.), खारगाव व रोहा शहर
-            </div>
-            <div class="compass-box">
-                <b>➡️ पूर्व दिशा (East)</b>
-                खारापाटी (२.३ कि.मी.)
-            </div>
-            <div class="compass-box">
-                <b>⬅️ पश्चिम व नैऋत्य (West)</b>
-                आरे बुद्रुक (१.६ कि.मी.) व तळवली तर्फ घोसाळे
+        <div class="cat-title">💧 पाणीपुरवठा वेळापत्रक व जलसुरक्षक</div>
+        <div class="info-item">
+            <b>पाणी सोडण्याची वेळ:</b> सकाळी ०७:०० ते ०९:०० / संध्याकाळी ०५:०० ते ०७:०० *(वेळेत बदल झाल्यास येथे अपडेट होईल)*<br>
+            <b>जलसुरक्षक / पाणी सोडणारे कर्मचारी:</b> नाव व नंबर लवकरच अपडेट होईल<br>
+            <span style="font-size:12px; color:#555;">*पाणीपुरवठा बंद असल्यास ग्रामपंचायत सचिव (89833 74545) यांच्याशी संपर्क साधावा.</span>
+        </div>
+
+        <div class="cat-title">⚡ वीजपुरवठा खंडित झाल्यास (वायरमन व महावितरण)</div>
+        <div class="info-item">
+            <b>स्थानिक वायरमन (MSEB रोहा विभाग):</b> नाव व नंबर लवकरच अपडेट होईल<br>
+            <b>महावितरण २४x७ टोल-फ्री तक्रार:</b> 1912 / 1800-233-3435
+            <div class="btn-row">
+                <a href="tel:1912" class="mini-btn">📞 1912 वर कॉल करा</a>
+                <a href="tel:18002333435" class="mini-btn">📞 1800-233-3435</a>
+                <a href="tel:02250897100" class="mini-btn">📲 मिस्ड कॉल (वीज तक्रार)</a>
             </div>
         </div>
 
-        <div class="cat-title">📍 थेट उपग्रह व रस्ते नकाशा (झूम करून पहा)</div>
-        <iframe class="map-frame" src="https://google.com" allowfullscreen="" loading="lazy"></iframe>
-
-        <a href="https://www.bhuverify.in/map/RVM2408272400080291720000" class="action-btn">📐 आरे बुद्रुक गट/सर्व्हे नंबर नकाशा पहा</a>
-        <a href="https://www.bhuverify.in/taluka/raigad/roha" class="action-btn" style="background:#2e7d32;">🗺️ संपूर्ण रोहा तालुका गाव नकाशा</a>
-    </div>
-
-    <!-- निवडणूक व मतदान माहिती -->
-    <div id="secElection" class="section-box">
-        <div class="section-header">
-            <h3 id="secElecHeader">🗳️ ग्रामपंचायत निवडणूक व मतदान माहिती</h3>
-            <button type="button" class="close-btn" onclick="closeAll()">✖ बंद करा</button>
-        </div>
-
-        <div class="stat-grid">
-            <div class="stat-box"><span>मागील निवडणूक</span><b>डिसेंबर २०२२</b></div>
-            <div class="stat-box"><span>पुढील अपेक्षित निवडणूक</span><b>२०२७ (मुदत समाप्ती)</b></div>
-            <div class="stat-box"><span>एकूण मतदान केंद्रे (Booths)</span><b>तपशील अपडेट करणे</b></div>
-            
+        
