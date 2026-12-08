@@ -28,6 +28,10 @@
         .section-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 12px; }
         .close-btn { background: #e5e7eb; border: none; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
         .info-item { background: #f9fafb; padding: 12px; border-radius: 10px; margin-bottom: 10px; border-left: 4px solid var(--secondary); font-size: 13px; line-height: 1.6; }
+        .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+        .stat-box { background: #f1f8e9; padding: 10px; border-radius: 10px; text-align: center; border: 1px solid #c5e1a5; }
+        .stat-box b { font-size: 16px; color: var(--primary); display: block; }
+        .stat-box span { font-size: 11px; color: #4b5563; }
         .action-btn { display: block; width: 100%; background: var(--primary); color: white; text-align: center; padding: 12px; border-radius: 10px; text-decoration: none; font-weight: bold; margin-top: 10px; font-size: 14px; }
         .gov-link { display: flex; justify-content: space-between; align-items: center; background: #f1f8e9; padding: 11px 12px; border-radius: 10px; margin-bottom: 8px; text-decoration: none; color: #1b5e20; font-weight: bold; font-size: 13px; border: 1px solid #c5e1a5; }
         .gov-link span { font-size: 11px; color: #558b2f; font-weight: normal; display: block; }
@@ -54,12 +58,11 @@
 </header>
 
 <div class="ticker-box" id="noticeTicker">
-    📢 महत्त्वाची सूचना: शासकीय योजना, ७/१२ उतारा व शेतकरी ॲप्ससाठी खालील 'शासकीय सेवा व ॲप्स' वर क्लिक करा.
+    📢 महत्त्वाची सूचना: ग्रामपंचायत निवडणूक माहिती, मतदार यादी आणि शासकीय सेवांसाठी खालील पर्याय निवडा.
 </div>
 
 <div class="container">
     <div class="grid">
-        <!-- नवीन मुख्य बटण: सर्व शासकीय ॲप्स व पोर्टल्स -->
         <div class="card full-width" onclick="openSection('secGovApps')">
             <span class="icon">🏛️</span>
             <h3 id="btnGovTitle">शासकीय सेवा व ॲप्स (शेतकरी व नागरिक)</h3>
@@ -76,79 +79,79 @@
             <h3 id="btn2Title">ग्रामपंचायत पदाधिकारी</h3>
             <p id="btn2Sub">सरपंच, सचिव व सदस्य संपर्क</p>
         </div>
+        <div class="card" onclick="openSection('secElection')">
+            <span class="icon">🗳️</span>
+            <h3 id="btnElecTitle">निवडणूक व मतदान</h3>
+            <p id="btnElecSub">निवडणूक निकाल, बूथ व टक्केवारी</p>
+        </div>
         <div class="card" onclick="openSection('secWorks')">
             <span class="icon">🏗️</span>
             <h3 id="btn3Title">विकासकामे व निधी</h3>
             <p id="btn3Sub">ई-ग्रामस्वराज व मेरी पंचायत</p>
         </div>
-        <div class="card" onclick="openSection('secVillages')">
+        <div class="card full-width" onclick="openSection('secVillages')">
             <span class="icon">🏘️</span>
-            <h3 id="btn4Title">ग्रामपंचायत माहिती</h3>
-            <p id="btn4Sub">६ गावे व आपत्कालीन नंबर</p>
+            <h3 id="btn4Title">ग्रामपंचायत कार्यक्षेत्र व आपत्कालीन संपर्क</h3>
+            <p id="btn4Sub">६ गावे, लोकसंख्या, पंचायत समिती व रुग्णवाहिका</p>
         </div>
     </div>
 
-    <!-- नवीन विभाग: महाराष्ट्र व केंद्र शासनाची सर्व ॲप्स आणि पोर्टल्स -->
-    <div id="secGovApps" class="section-box active">
+    <!-- नवीन विभाग: निवडणूक व मतदान माहिती -->
+    <div id="secElection" class="section-box active">
+        <div class="section-header">
+            <h3 id="secElecHeader">🗳️ ग्रामपंचायत निवडणूक व मतदान माहिती</h3>
+            <button type="button" class="close-btn" onclick="closeAll()">✖ बंद करा</button>
+        </div>
+
+        <div class="stat-grid">
+            <div class="stat-box">
+                <span>मागील निवडणूक</span>
+                <b>डिसेंबर २०२२</b>
+            </div>
+            <div class="stat-box">
+                <span>पुढील अपेक्षित निवडणूक</span>
+                <b>२०२७ (मुदत समाप्ती)</b>
+            </div>
+            <div class="stat-box">
+                <span>एकूण मतदान केंद्रे (Booths)</span>
+                <b>तपशील अपडेट करणे</b>
+            </div>
+            <div class="stat-box">
+                <span>एकूण मतदानाची टक्केवारी</span>
+                <b>-- % (अपडेट करणे)</b>
+            </div>
+        </div>
+
+        <div class="cat-title">📊 निवडून आलेले पदाधिकारी व मिळालेली मते</div>
+        <table>
+            <tr><th>पद व उमेदवाराचे नाव</th><th>मिळालेली मते</th></tr>
+            <tr><td><b>सरपंच:</b> श्री. राजेंद्र एकनाथ मालेकर</td><td>-- मते</td></tr>
+            <tr><td><b>उपसरपंच:</b> श्री. मंगेश विष्णू पोंगडे</td><td>-- मते</td></tr>
+            <tr><td><b>सदस्य:</b> श्री. चेतन चंद्रकांत शिंदे</td><td>-- मते</td></tr>
+            <tr><td><b>सदस्य:</b> श्री. अतिश होनाजी मालेकर</td><td>-- मते</td></tr>
+        </table>
+        <p style="font-size:11px; color:#6b7280; margin-top:6px;">*टीप: तहसील कार्यालय (रोहा) येथील अधिकृत निकाल पत्रकानुसार अचूक मतांची आकडेवारी व बूथ संख्या येथे अद्ययावत केली जाईल.</p>
+
+        <a href="https://eci.gov.in" class="action-btn">🔍 मतदार यादीत तुमचे नाव शोधा (ECI)</a>
+        <a href="https://mahasec.maharashtra.gov.in/" class="action-btn" style="background:#2e7d32;">🏛️ राज्य निवडणूक आयोग, महाराष्ट्र</a>
+    </div>
+
+    <!-- शासकीय सेवा विभाग -->
+    <div id="secGovApps" class="section-box">
         <div class="section-header">
             <h3 id="secGovHeader">🏛️ महाराष्ट्र व केंद्र शासनाचे ॲप्स/पोर्टल्स</h3>
             <button type="button" class="close-btn" onclick="closeAll()">✖ बंद करा</button>
         </div>
 
-        <div class="cat-title">🌾 शेतकरी व जमीन विषयक सेवा (Farmers & Land)</div>
-        <a href="https://bhulekh.mahabhumi.gov.in/" class="gov-link">
+        <div class="cat-title">🌾 शेतकरी व जमीन विषयक सेवा</div>
+        <a href="https://mahabhumi.gov.in" class="gov-link">
             <div>महाभूलेख (७/१२ व ८-अ उतारा)<span>डिजिटल स्वाक्षरीत ७/१२ व मालमत्ता पत्रक पहा</span></div> ➔
         </a>
-        <a href="https://pmkisan.gov.in/" class="gov-link">
+        <a href="https://pmkisan.gov.in" class="gov-link">
             <div>पीएम-किसान सन्मान निधी (PM-KISAN)<span>शेतकरी हप्ते, स्थिती व e-KYC तपासणी</span></div> ➔
         </a>
-        <a href="https://mahadbt.maharashtra.gov.in/" class="gov-link">
+        <a href="https://maharashtra.gov.in" class="gov-link">
             <div>महाडीबीटी (MahaDBT शेतकरी व विद्यार्थी)<span>कृषी अवजारे, विहीर, ठिबक सिंचन व शिष्यवृत्ती</span></div> ➔
         </a>
 
-        <div class="cat-title">🏢 ग्रामपंचायत व पारदर्शक कारभार</div>
-        <a href="https://egramswaraj.gov.in/" class="gov-link">
-            <div>ई-ग्रामस्वराज (eGramSwaraj)<span>ग्रामपंचायत निधी, कामांचा आराखडा व खर्च तपशील</span></div> ➔
-        </a>
-        <a href="https://meripanchayat.gov.in/" class="gov-link">
-            <div>मेरी पंचायत (Meri Panchayat)<span>ग्रामसभा निर्णय, कामे व पंचायत प्रोफाईल</span></div> ➔
-        </a>
-
-        <div class="cat-title">🪪 नागरिक दाखले व ओळखपत्र सेवा</div>
-        <a href="https://mahaonline.gov.in" class="gov-link">
-            <div>आपले सरकार पोर्टल (Aaple Sarkar)<span>उत्पन्न, जात, रहिवासी दाखला व तक्रार निवारण</span></div> ➔
-        </a>
-        <a href="https://web.umang.gov.in/" class="gov-link">
-            <div>उमंग ॲप/पोर्टल (UMANG)<span>रेशन कार्ड, PF, गॅस व सर्व शासकीय योजना एकाच ठिकाणी</span></div> ➔
-        </a>
-        <a href="https://www.digilocker.gov.in/" class="gov-link">
-            <div>डिजीलॉकर (DigiLocker)<span>आधार, पॅन, ड्रायव्हिंग लायसन्स व शैक्षणिक कागदपत्रे</span></div> ➔
-        </a>
-        <a href="https://eshram.gov.in/indexmain" class="gov-link">
-            <div>ई-श्रम कार्ड (e-Shram Portal)<span>असंघटित कामगार नोंदणी व अपघात विमा योजना</span></div> ➔
-        </a>
-    </div>
-
-    <!-- १. तक्रार नोंदणी विभाग -->
-    <div id="secComplaint" class="section-box">
-        <div class="section-header">
-            <h3 id="sec1Header">📝 गावातील समस्या नोंदवा</h3>
-            <button type="button" class="close-btn" onclick="closeAll()">✖ बंद करा</button>
-        </div>
-        <p id="sec1Desc" style="font-size:13px; margin-bottom:10px;">तुमच्या वाडीतील किंवा गावातील पाणी, रस्ता, पथदिवे अथवा स्वच्छतेची समस्या फोटोसह नोंदवा.</p>
-        <a href="https://google.com" class="action-btn" id="formLinkBtn">तक्रार फॉर्म उघडा (समस्या नोंदवा)</a>
-    </div>
-
-    <!-- २. ग्रामपंचायत पदाधिकारी व थेट संपर्क -->
-    <div id="secReps" class="section-box">
-        <div class="section-header">
-            <h3 id="sec2Header">👥 ग्रामपंचायत पदाधिकारी व संपर्क</h3>
-            <button type="button" class="close-btn" onclick="closeAll()">✖ बंद करा</button>
-        </div>
-
-        <div class="info-item">
-            <b>सरपंच: श्री. राजेंद्र एकनाथ मालेकर</b><br>
-            मोबाईल: 88062 77060
-            <div class="btn-row">
-                <a href="tel:8806277060" class="mini-btn">📞 कॉल करा</a>
-                
+        
