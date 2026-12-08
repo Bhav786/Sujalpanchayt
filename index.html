@@ -5,143 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>सुजल नागरिक, सफल पंचायत</title>
     <style>
-        :root {
-            --primary: #1b5e20;      /* गडद हिरवा - ग्रामविकास आणि समृद्धीचे प्रतीक */
-            --secondary: #2e7d32;
-            --accent: #ff8f00;       /* केशरी/पिवळा - महत्त्वाच्या सूचनांसाठी */
-            --bg: #f4f7f5;
-            --card-bg: #ffffff;
-            --text: #1f2937;
-        }
+        :root { --primary: #1b5e20; --secondary: #2e7d32; --accent: #ff8f00; --bg: #f4f7f5; --card-bg: #ffffff; --text: #1f2937; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
         body { background-color: var(--bg); color: var(--text); padding-bottom: 40px; }
-
-        /* हेडर विभाग */
-        header {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            padding: 18px 16px 24px 16px;
-            border-bottom-left-radius: 24px;
-            border-bottom-right-radius: 24px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            text-align: center;
-        }
-        .lang-bar {
-            display: flex;
-            justify-content: flex-end;
-            gap: 6px;
-            margin-bottom: 12px;
-        }
-        .lang-btn {
-            background: rgba(255,255,255,0.2);
-            color: white;
-            border: 1px solid rgba(255,255,255,0.4);
-            padding: 4px 10px;
-            border-radius: 14px;
-            font-size: 12px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .lang-btn.active {
-            background: #ffffff;
-            color: var(--primary);
-        }
-        header h1 { font-size: 22px; margin-bottom: 4px; letter-spacing: 0.5px; }
-        header p { font-size: 13px; opacity: 0.9; }
-
-        /* धावती सूचना पट्टी (Notice Ticker) */
-        .ticker-box {
-            background: #fff8e1;
-            border-left: 5px solid var(--accent);
-            margin: -14px 16px 18px 16px;
-            padding: 10px 14px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-            font-size: 13px;
-            font-weight: 600;
-            color: #5d4037;
-        }
-
-        /* मुख्य ४ बटणांचे कार्ड्स */
+        header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 18px 16px 24px 16px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); text-align: center; }
+        .lang-bar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 12px; }
+        .lang-btn { background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.5); padding: 6px 12px; border-radius: 16px; font-size: 13px; font-weight: bold; cursor: pointer; }
+        .lang-btn.active { background: #ffffff; color: var(--primary); }
+        header h1 { font-size: 22px; margin-bottom: 4px; }
+        header p { font-size: 13px; opacity: 0.95; }
+        .ticker-box { background: #fff8e1; border-left: 5px solid var(--accent); margin: -14px 16px 18px 16px; padding: 10px 14px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); font-size: 13px; font-weight: 600; color: #5d4037; }
         .container { padding: 0 16px; max-width: 500px; margin: auto; }
-        .grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-            margin-bottom: 20px;
-        }
-        .card {
-            background: var(--card-bg);
-            padding: 18px 12px;
-            border-radius: 16px;
-            text-align: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
-            cursor: pointer;
-            transition: transform 0.15s;
-            border: 1px solid #e5e7eb;
-        }
-        .card:active { transform: scale(0.97); }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+        .card { background: var(--card-bg); padding: 18px 12px; border-radius: 16px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.06); cursor: pointer; border: 1px solid #e5e7eb; }
         .icon { font-size: 34px; margin-bottom: 8px; display: block; }
         .card h3 { font-size: 15px; color: var(--primary); margin-bottom: 4px; }
         .card p { font-size: 11px; color: #6b7280; }
-
-        /* सविस्तर माहिती दाखवण्याचा विभाग */
-        .section-box {
-            background: var(--card-bg);
-            padding: 16px;
-            border-radius: 16px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
-            display: none;
-        }
+        .section-box { background: var(--card-bg); padding: 16px; border-radius: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.06); display: none; }
         .section-box.active { display: block; }
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 10px;
-            margin-bottom: 12px;
-        }
-        .close-btn {
-            background: #e5e7eb;
-            border: none;
-            padding: 5px 10px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .info-item {
-            background: #f9fafb;
-            padding: 12px;
-            border-radius: 10px;
-            margin-bottom: 10px;
-            border-left: 4px solid var(--secondary);
-            font-size: 13px;
-            line-height: 1.5;
-        }
-        .action-btn {
-            display: block;
-            width: 100%;
-            background: var(--primary);
-            color: white;
-            text-align: center;
-            padding: 12px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: bold;
-            margin-top: 10px;
-            font-size: 14px;
-        }
+        .section-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 12px; }
+        .close-btn { background: #e5e7eb; border: none; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
+        .info-item { background: #f9fafb; padding: 12px; border-radius: 10px; margin-bottom: 10px; border-left: 4px solid var(--secondary); font-size: 13px; line-height: 1.5; }
+        .action-btn { display: block; width: 100%; background: var(--primary); color: white; text-align: center; padding: 12px; border-radius: 10px; text-decoration: none; font-weight: bold; margin-top: 10px; font-size: 14px; }
     </style>
 </head>
 <body>
 
 <header>
     <div class="lang-bar">
-        <button class="lang-btn active" onclick="setLang('mr', this)">मराठी</button>
-        <button class="lang-btn" onclick="setLang('hi', this)">हिंदी</button>
-        <button class="lang-btn" onclick="setLang('en', this)">English</button>
+        <button type="button" id="btn-mr" class="lang-btn active" onclick="changeLanguage('mr')">मराठी</button>
+        <button type="button" id="btn-hi" class="lang-btn" onclick="changeLanguage('hi')">हिंदी</button>
+        <button type="button" id="btn-en" class="lang-btn" onclick="changeLanguage('en')">English</button>
     </div>
     <h1 id="appTitle">सुजल नागरिक, सफल पंचायत</h1>
     <p id="appSub">ग्रामपंचायत आरे बुद्रुक (गाव: आरे खुर्द, ता. रोहा)</p>
@@ -175,61 +69,47 @@
         </div>
     </div>
 
-    <!-- १. समस्या नोंदणी विभाग -->
     <div id="secComplaint" class="section-box">
         <div class="section-header">
             <h3 id="sec1Header">📝 गावातील समस्या नोंदवा</h3>
-            <button class="close-btn" onclick="closeAll()">✖ बंद करा</button>
+            <button type="button" class="close-btn" onclick="closeAll()">✖ बंद करा</button>
         </div>
         <p id="sec1Desc" style="font-size:13px; margin-bottom:10px;">तुमच्या प्रभागातील पाणी, रस्ता, पथदिवे किंवा स्वच्छतेची समस्या फोटोसह नोंदवा.</p>
         <a href="https://google.com" target="_blank" class="action-btn" id="formLinkBtn">तक्रार फॉर्म उघडा (Google Form)</a>
     </div>
 
-    <!-- २. विकासकामे विभाग -->
     <div id="secWorks" class="section-box">
         <div class="section-header">
             <h3 id="sec2Header">🏗️ विकासकामे व निधी अहवाल</h3>
-            <button class="close-btn" onclick="closeAll()">✖ बंद करा</button>
+            <button type="button" class="close-btn" onclick="closeAll()">✖ बंद करा</button>
         </div>
-        <div class="info-item">
-            <b>१. जलजीवन मिशन पाणीपुरवठा योजना</b><br>
-            स्थिती: प्रगतीपथावर | निधी: १५ वा वित्त आयोग
-        </div>
-        <div class="info-item">
-            <b>२. अंतर्गत सिमेंट काँक्रीट रस्ता व गटार बांधकाम</b><br>
-            स्थिती: मंजूर | गाव: आरे खुर्द
-        </div>
-        <a href="https://egramswaraj.gov.in" target="_blank" class="action-btn">eGramSwaraj अधिकृत अहवाल पहा</a>
+        <div class="info-item" id="work1"><b>१. जलजीवन मिशन पाणीपुरवठा योजना</b><br>स्थिती: प्रगतीपथावर | निधी: १५ वा वित्त आयोग</div>
+        <div class="info-item" id="work2"><b>२. अंतर्गत सिमेंट काँक्रीट रस्ता व गटार बांधकाम</b><br>स्थिती: मंजूर | गाव: आरे खुर्द</div>
+        <a href="https://egramswaraj.gov.in" target="_blank" class="action-btn" id="egramBtn">eGramSwaraj अधिकृत अहवाल पहा</a>
     </div>
 
-    <!-- ३. सूचना फलक विभाग -->
     <div id="secNotices" class="section-box">
         <div class="section-header">
             <h3 id="sec3Header">📋 ग्रामपंचायत सूचना फलक</h3>
-            <button class="close-btn" onclick="closeAll()">✖ बंद करा</button>
+            <button type="button" class="close-btn" onclick="closeAll()">✖ बंद करा</button>
         </div>
-        <div class="info-item">
-            <b>ग्रामसभा सूचना:</b> पुढील ग्रामसभेची तारीख लवकरच येथे प्रसिद्ध केली जाईल.
-        </div>
-        <div class="info-item">
-            <b>शासकीय योजना:</b> घरकुल योजना व लाडकी बहीण योजना कागदपत्रे ग्रामपंचायतीत जमा करावीत.
-        </div>
+        <div class="info-item" id="notice1"><b>ग्रामसभा सूचना:</b> पुढील ग्रामसभेची तारीख लवकरच येथे प्रसिद्ध केली जाईल.</div>
+        <div class="info-item" id="notice2"><b>शासकीय योजना:</b> घरकुल योजना व लाडकी बहीण योजना कागदपत्रे ग्रामपंचायतीत जमा करावीत.</div>
     </div>
 
-    <!-- ४. संपर्क विभाग -->
     <div id="secContacts" class="section-box">
         <div class="section-header">
             <h3 id="sec4Header">📞 अत्यावश्यक संपर्क क्रमांक</h3>
-            <button class="close-btn" onclick="closeAll()">✖ बंद करा</button>
+            <button type="button" class="close-btn" onclick="closeAll()">✖ बंद करा</button>
         </div>
         <div class="info-item"><b>पंचायत समिती, रोहा:</b> 02194-234907</div>
-        <div class="info-item"><b>ग्रामपंचायत कार्यालय (आरे बुद्रुक):</b> लवकरच अपडेट होईल</div>
+        <div class="info-item" id="contactGp"><b>ग्रामपंचायत कार्यालय (आरे बुद्रुक):</b> लवकरच अपडेट होईल</div>
         <div class="info-item"><b>आपत्कालीन रुग्णवाहिका (Ambulance):</b> 108</div>
     </div>
 </div>
 
 <script>
-    const translations = {
+    var data = {
         mr: {
             appTitle: "सुजल नागरिक, सफल पंचायत",
             appSub: "ग्रामपंचायत आरे बुद्रुक (गाव: आरे खुर्द, ता. रोहा)",
@@ -242,6 +122,7 @@
             sec1Desc: "तुमच्या प्रभागातील पाणी, रस्ता, पथदिवे किंवा स्वच्छतेची समस्या फोटोसह नोंदवा.",
             formLinkBtn: "तक्रार फॉर्म उघडा (Google Form)",
             sec2Header: "🏗️ विकासकामे व निधी अहवाल",
+            egramBtn: "eGramSwaraj अधिकृत अहवाल पहा",
             sec3Header: "📋 ग्रामपंचायत सूचना फलक",
             sec4Header: "📞 अत्यावश्यक संपर्क क्रमांक"
         },
@@ -251,4 +132,26 @@
             noticeTicker: "📢 महत्वपूर्ण सूचना: गांव की पानी या स्वच्छता समस्या दर्ज करने के लिए नीचे 'समस्या दर्ज करें' पर क्लिक करें।",
             btn1Title: "समस्या दर्ज करें", btn1Sub: "पानी, सड़क, बिजली शिकायत",
             btn2Title: "विकास कार्य व निधि", btn2Sub: "स्वीकृत कार्य और खर्च रिपोर्ट",
-  
+            btn3Title: "ग्राम पंचायत सूचना", btn3Sub: "ग्राम सभा और सरकारी योजनाएं",
+            btn4Title: "महत्वपूर्ण संपर्क", btn4Sub: "सरपंच, ग्रामसेवक, एम्बुलेंस",
+            sec1Header: "📝 गांव की समस्या दर्ज करें",
+            sec1Desc: "अपने वार्ड की पानी, सड़क, स्ट्रीट लाइट या स्वच्छता की समस्या फोटो के साथ दर्ज करें।",
+            formLinkBtn: "शिकायत फॉर्म खोलें (Google Form)",
+            sec2Header: "🏗️ विकास कार्य और निधि रिपोर्ट",
+            egramBtn: "eGramSwaraj आधिकारिक रिपोर्ट देखें",
+            sec3Header: "📋 ग्राम पंचायत सूचना पट्ट",
+            sec4Header: "📞 आपातकालीन संपर्क नंबर"
+        },
+        en: {
+            appTitle: "Sujal Nagrik, Safal Panchayat",
+            appSub: "Gram Panchayat Are Budruk (Village: Are Khurd, Roha)",
+            noticeTicker: "📢 Important Notice: Click on 'Report Issue' below to submit water, road, or sanitation complaints.",
+            btn1Title: "Report Issue", btn1Sub: "Water, Road, Power Grievance",
+            btn2Title: "Works & Funds", btn2Sub: "Approved Projects & Budget",
+            btn3Title: "GP Notices", btn3Sub: "Gram Sabha & Govt Schemes",
+            btn4Title: "Key Contacts", btn4Sub: "Sarpanch, Gramsevak, Ambulance",
+            sec1Header: "📝 Report Village Issue",
+            sec1Desc: "Submit issues related to water supply, roads, streetlights, or sanitation with photos.",
+            formLinkBtn: "Open Complaint Form (Google Form)",
+            sec2Header: "🏗️ Development Works & Funds",
+    
