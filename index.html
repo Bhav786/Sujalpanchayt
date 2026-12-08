@@ -28,6 +28,10 @@
         .section-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 12px; }
         .close-btn { background: #e5e7eb; border: none; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
         .info-item { background: #f9fafb; padding: 12px; border-radius: 10px; margin-bottom: 10px; border-left: 4px solid var(--secondary); font-size: 13px; line-height: 1.6; }
+        .compass-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+        .compass-box { background: #f1f8e9; padding: 10px; border-radius: 10px; border: 1px solid #c5e1a5; font-size: 12px; }
+        .compass-box b { color: var(--primary); display: block; font-size: 13px; margin-bottom: 2px; }
+        .map-frame { width: 100%; height: 240px; border: 1px solid #c5e1a5; border-radius: 12px; margin-top: 8px; }
         .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
         .stat-box { background: #f1f8e9; padding: 10px; border-radius: 10px; text-align: center; border: 1px solid #c5e1a5; }
         .stat-box b { font-size: 16px; color: var(--primary); display: block; }
@@ -58,7 +62,7 @@
 </header>
 
 <div class="ticker-box" id="noticeTicker">
-    📢 महत्त्वाची सूचना: ग्रामपंचायत निवडणूक माहिती, मतदार यादी आणि शासकीय सेवांसाठी खालील पर्याय निवडा.
+    📢 महत्त्वाची सूचना: गावाचा नकाशा, चतुःसीमा, निवडणूक माहिती आणि शासकीय सेवांसाठी खालील पर्याय निवडा.
 </div>
 
 <div class="container">
@@ -69,6 +73,11 @@
             <p id="btnGovSub">७/१२ उतारा, PM-Kisan, MahaDBT, आपले सरकार, डिजीलॉकर</p>
         </div>
 
+        <div class="card" onclick="openSection('secMap')">
+            <span class="icon">🗺️</span>
+            <h3 id="btnMapTitle">ग्रामपंचायत नकाशा</h3>
+            <p id="btnMapSub">चतुःसीमा (उत्तर-दक्षिण) व नकाशा</p>
+        </div>
         <div class="card" onclick="openSection('secComplaint')">
             <span class="icon">📝</span>
             <h3 id="btn1Title">समस्या नोंदवा</h3>
@@ -89,69 +98,56 @@
             <h3 id="btn3Title">विकासकामे व निधी</h3>
             <p id="btn3Sub">ई-ग्रामस्वराज व मेरी पंचायत</p>
         </div>
-        <div class="card full-width" onclick="openSection('secVillages')">
+        <div class="card" onclick="openSection('secVillages')">
             <span class="icon">🏘️</span>
-            <h3 id="btn4Title">ग्रामपंचायत कार्यक्षेत्र व आपत्कालीन संपर्क</h3>
-            <p id="btn4Sub">६ गावे, लोकसंख्या, पंचायत समिती व रुग्णवाहिका</p>
+            <h3 id="btn4Title">६ गावे व संपर्क</h3>
+            <p id="btn4Sub">लोकसंख्या व आपत्कालीन नंबर</p>
         </div>
     </div>
 
-    <!-- नवीन विभाग: निवडणूक व मतदान माहिती -->
-    <div id="secElection" class="section-box active">
+    <!-- नवीन विभाग: ग्रामपंचायत नकाशा आणि चतुःसीमा -->
+    <div id="secMap" class="section-box active">
+        <div class="section-header">
+            <h3 id="secMapHeader">🗺️ ग्रामपंचायत नकाशा व चतुःसीमा</h3>
+            <button type="button" class="close-btn" onclick="closeAll()">✖ बंद करा</button>
+        </div>
+
+        <div class="cat-title">🧭 गावाच्या चारही दिशांच्या सीमा (आरे खुर्द व बुद्रुक परिसर)</div>
+        <div class="compass-grid">
+            <div class="compass-box">
+                <b>⬆️ उत्तर व ईशान्य (North)</b>
+                शेणवई (३.५ कि.मी.) व झोळंबे (१.५ कि.मी.)
+            </div>
+            <div class="compass-box">
+                <b>⬇️ दक्षिण व आग्नेय (South)</b>
+                उसर (१.५ कि.मी.), खारगाव व रोहा शहर
+            </div>
+            <div class="compass-box">
+                <b>➡️ पूर्व दिशा (East)</b>
+                खारापाटी (२.३ कि.मी.)
+            </div>
+            <div class="compass-box">
+                <b>⬅️ पश्चिम व नैऋत्य (West)</b>
+                आरे बुद्रुक (१.६ कि.मी.) व तळवली तर्फ घोसाळे
+            </div>
+        </div>
+
+        <div class="cat-title">📍 थेट उपग्रह व रस्ते नकाशा (झूम करून पहा)</div>
+        <iframe class="map-frame" src="https://google.com" allowfullscreen="" loading="lazy"></iframe>
+
+        <a href="https://www.bhuverify.in/map/RVM2408272400080291720000" class="action-btn">📐 आरे बुद्रुक गट/सर्व्हे नंबर नकाशा पहा</a>
+        <a href="https://www.bhuverify.in/taluka/raigad/roha" class="action-btn" style="background:#2e7d32;">🗺️ संपूर्ण रोहा तालुका गाव नकाशा</a>
+    </div>
+
+    <!-- निवडणूक व मतदान माहिती -->
+    <div id="secElection" class="section-box">
         <div class="section-header">
             <h3 id="secElecHeader">🗳️ ग्रामपंचायत निवडणूक व मतदान माहिती</h3>
             <button type="button" class="close-btn" onclick="closeAll()">✖ बंद करा</button>
         </div>
 
         <div class="stat-grid">
-            <div class="stat-box">
-                <span>मागील निवडणूक</span>
-                <b>डिसेंबर २०२२</b>
-            </div>
-            <div class="stat-box">
-                <span>पुढील अपेक्षित निवडणूक</span>
-                <b>२०२७ (मुदत समाप्ती)</b>
-            </div>
-            <div class="stat-box">
-                <span>एकूण मतदान केंद्रे (Booths)</span>
-                <b>तपशील अपडेट करणे</b>
-            </div>
-            <div class="stat-box">
-                <span>एकूण मतदानाची टक्केवारी</span>
-                <b>-- % (अपडेट करणे)</b>
-            </div>
-        </div>
-
-        <div class="cat-title">📊 निवडून आलेले पदाधिकारी व मिळालेली मते</div>
-        <table>
-            <tr><th>पद व उमेदवाराचे नाव</th><th>मिळालेली मते</th></tr>
-            <tr><td><b>सरपंच:</b> श्री. राजेंद्र एकनाथ मालेकर</td><td>-- मते</td></tr>
-            <tr><td><b>उपसरपंच:</b> श्री. मंगेश विष्णू पोंगडे</td><td>-- मते</td></tr>
-            <tr><td><b>सदस्य:</b> श्री. चेतन चंद्रकांत शिंदे</td><td>-- मते</td></tr>
-            <tr><td><b>सदस्य:</b> श्री. अतिश होनाजी मालेकर</td><td>-- मते</td></tr>
-        </table>
-        <p style="font-size:11px; color:#6b7280; margin-top:6px;">*टीप: तहसील कार्यालय (रोहा) येथील अधिकृत निकाल पत्रकानुसार अचूक मतांची आकडेवारी व बूथ संख्या येथे अद्ययावत केली जाईल.</p>
-
-        <a href="https://eci.gov.in" class="action-btn">🔍 मतदार यादीत तुमचे नाव शोधा (ECI)</a>
-        <a href="https://mahasec.maharashtra.gov.in/" class="action-btn" style="background:#2e7d32;">🏛️ राज्य निवडणूक आयोग, महाराष्ट्र</a>
-    </div>
-
-    <!-- शासकीय सेवा विभाग -->
-    <div id="secGovApps" class="section-box">
-        <div class="section-header">
-            <h3 id="secGovHeader">🏛️ महाराष्ट्र व केंद्र शासनाचे ॲप्स/पोर्टल्स</h3>
-            <button type="button" class="close-btn" onclick="closeAll()">✖ बंद करा</button>
-        </div>
-
-        <div class="cat-title">🌾 शेतकरी व जमीन विषयक सेवा</div>
-        <a href="https://mahabhumi.gov.in" class="gov-link">
-            <div>महाभूलेख (७/१२ व ८-अ उतारा)<span>डिजिटल स्वाक्षरीत ७/१२ व मालमत्ता पत्रक पहा</span></div> ➔
-        </a>
-        <a href="https://pmkisan.gov.in" class="gov-link">
-            <div>पीएम-किसान सन्मान निधी (PM-KISAN)<span>शेतकरी हप्ते, स्थिती व e-KYC तपासणी</span></div> ➔
-        </a>
-        <a href="https://maharashtra.gov.in" class="gov-link">
-            <div>महाडीबीटी (MahaDBT शेतकरी व विद्यार्थी)<span>कृषी अवजारे, विहीर, ठिबक सिंचन व शिष्यवृत्ती</span></div> ➔
-        </a>
-
-        
+            <div class="stat-box"><span>मागील निवडणूक</span><b>डिसेंबर २०२२</b></div>
+            <div class="stat-box"><span>पुढील अपेक्षित निवडणूक</span><b>२०२७ (मुदत समाप्ती)</b></div>
+            <div class="stat-box"><span>एकूण मतदान केंद्रे (Booths)</span><b>तपशील अपडेट करणे</b></div>
+            
