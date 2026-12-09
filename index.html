@@ -13,12 +13,11 @@ body { font-family: sans-serif; background: #f2f5f3; margin: 0; padding: 0 0 30p
 h2 { margin: 0 0 10px 0; font-size: 17px; color: #1b5e20; border-bottom: 2px solid #e8f5e9; padding-bottom: 6px; }
 .red h2 { color: #c62828; border-color: #ffebee; }
 .orange h2 { color: #e65100; border-color: #fff3e0; }
-p, li { font-size: 14px; line-height: 1.6; margin: 6px 0; }
+p { font-size: 14px; line-height: 1.6; margin: 6px 0; }
 a.btn { display: block; background: #1b5e20; color: #fff; text-align: center; padding: 11px; border-radius: 8px; text-decoration: none; font-weight: bold; margin: 8px 0; font-size: 14px; }
-a.red-btn { background: #c62828; }
 a.orange-btn { background: #e65100; }
 a.blue-btn { background: #1565c0; }
-a.call { display: inline-block; background: #e8f5e9; color: #1b5e20; padding: 5px 10px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 13px; margin: 4px 4px 4px 0; border: 1px solid #a5d6a7; }
+a.call { display: inline-block; background: #e8f5e9; color: #1b5e20; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 13px; margin: 4px 4px 4px 0; border: 1px solid #a5d6a7; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
 td, th { border-bottom: 1px solid #ddd; padding: 6px 4px; text-align: left; }
 </style>
@@ -33,39 +32,40 @@ td, th { border-bottom: 1px solid #ddd; padding: 6px 4px; text-align: left; }
 
 <div class="box">
 <h2>📝 १. गावातील समस्या / तक्रार नोंदवा</h2>
-<p>पाणी, रस्ते, पथदिवे किंवा स्वच्छतेची समस्या फोटोसह नोंदवा:</p>
-<a href="https://google.com" class="btn">तक्रार फॉर्म उघडा (समस्या नोंदवा)</a>
+<p>पाणी, रस्ते, पथदिवे किंवा स्वच्छतेची समस्या नोंदवा:</p>
+<a href="https://google.com" target="_blank" class="btn">📝 तक्रार फॉर्म उघडा (समस्या नोंदवा)</a>
 </div>
 
 <div class="box red">
 <h2>🚨 २. आपत्कालीन व दैनंदिन सेवा</h2>
 <p><b>💧 पाणीपुरवठा वेळ:</b> सकाळी ७ ते ९ | संध्याकाळी ५ ते ७</p>
-<p><b>⚡ वीज तक्रार (MSEB):</b> <a href="tel:1912" class="call">📞 1912</a> <a href="tel:18002333435" class="call">📞 1800-233-3435</a></p>
-<p><b>🚒 अग्निशमन (MIDC धाटाव, रोहा):</b> <a href="tel:101" class="call">🚒 101</a> <a href="tel:02194263600" class="call">📞 02194-263600</a></p>
+<p><b>⚡ वीज तक्रार (MSEB):</b><br><a href="tel:1912" class="call">📞 1912</a> <a href="tel:18002333435" class="call">📞 1800-233-3435</a></p>
+<p><b>🚒 अग्निशमन (MIDC धाटाव, रोहा):</b><br><a href="tel:101" class="call">🚒 101</a> <a href="tel:02194263600" class="call">📞 02194-263600</a></p>
 <p><b>🚑 रुग्णवाहिका:</b> <a href="tel:108" class="call">📞 108</a> <b>🚓 पोलीस:</b> <a href="tel:112" class="call">📞 112</a></p>
-<a href="https://imd.gov.in" class="btn blue-btn">🌦️ हवामान अंदाज व सतर्कता (IMD)</a>
+<a href="https://imd.gov.in" target="_blank" class="btn blue-btn">🌦️ हवामान अंदाज व सतर्कता (IMD)</a>
 </div>
 
 <div class="box orange">
 <h2>🛍️ ३. ग्राम-बाजार (घरपोच सेवा)</h2>
 <p>गावातील हॉटेल, वडापाव गाडी, किराणा व मेडिकल दुकानांतून घरपोच सेवा.</p>
-<a href="https://whatsapp.com्कार, मला माझे दुकान ग्राम-बाजारमध्ये जोडायचे आहे:" class="btn orange-btn">➕ तुमचे दुकान / व्यवसाय मोफत जोडा</a>
+<a href="https://wa.me" target="_blank" class="btn orange-btn">💬 WhatsApp वर दुकान जोडा</a>
+<a href="tel:8657610441" class="btn">📞 दुकान जोडण्यासाठी थेट कॉल करा</a>
 </div>
 
 <div class="box">
 <h2>🏛️ ४. शासकीय सेवा व शेतकरी ॲप्स</h2>
-<a href="https://mahabhumi.gov.in" class="btn">📄 महाभूलेख (७/१२ व ८-अ उतारा)</a>
-<a href="https://pmkisan.gov.in" class="btn">🌱 पीएम-किसान सन्मान निधी (PM-KISAN)</a>
-<a href="https://maharashtra.gov.in" class="btn">🚜 महाडीबीटी (शेतकरी व विद्यार्थी योजना)</a>
-<a href="https://egramswaraj.gov.in" class="btn">📊 ई-ग्रामस्वराज (ग्रामपंचायत निधी व कामे)</a>
-<a href="https://mahaonline.gov.in" class="btn">🪪 आपले सरकार पोर्टल (दाखले व तक्रारी)</a>
-<a href="https://digilocker.gov.in" class="btn">🔐 डिजीलॉकर (आधार, पॅन, रेशन कार्ड)</a>
+<a href="https://mahabhumi.gov.in" target="_blank" class="btn">📄 महाभूलेख (७/१२ व ८-अ उतारा)</a>
+<a href="https://pmkisan.gov.in" target="_blank" class="btn">🌱 पीएम-किसान सन्मान निधी (PM-KISAN)</a>
+<a href="https://maharashtra.gov.in" target="_blank" class="btn">🚜 महाडीबीटी (शेतकरी व विद्यार्थी योजना)</a>
+<a href="https://egramswaraj.gov.in" target="_blank" class="btn">📊 ई-ग्रामस्वराज (ग्रामपंचायत निधी व कामे)</a>
+<a href="https://mahaonline.gov.in" target="_blank" class="btn">🪪 आपले सरकार पोर्टल (दाखले व तक्रारी)</a>
+<a href="https://digilocker.gov.in" target="_blank" class="btn">🔐 डिजीलॉकर (आधार, पॅन, रेशन कार्ड)</a>
 </div>
 
 <div class="box">
 <h2>👥 ५. ग्रामपंचायत पदाधिकारी संपर्क</h2>
-<p><b>सरपंच: श्री. राजेंद्र मालेकर</b><br><a href="tel:8806277060" class="call">📞 88062 77060</a> <a href="https://whatsapp.com" class="call">💬 WhatsApp</a></p>
-<p><b>सचिव (ग्रामसेवक): सौ. प्रिया कुंदे</b><br><a href="tel:8983374545" class="call">📞 89833 74545</a> <a href="https://whatsapp.com" class="call">💬 WhatsApp</a></p>
+<p><b>सरपंच: श्री. राजेंद्र मालेकर</b><br><a href="tel:8806277060" class="call">📞 88062 77060</a> <a href="https://wa.me" target="_blank" class="call">💬 WhatsApp</a></p>
+<p><b>सचिव (ग्रामसेवक): सौ. प्रिया कुंदे</b><br><a href="tel:8983374545" class="call">📞 89833 74545</a> <a href="https://wa.me" target="_blank" class="call">💬 WhatsApp</a></p>
 <p><b>उपसरपंच: श्री. मंगेश पोंगडे</b><br><a href="tel:9049144448" class="call">📞 90491 44448</a></p>
 <p><b>सदस्य: श्री. चेतन शिंदे</b><br><a href="tel:7447347738" class="call">📞 74473 47738</a></p>
 <p><b>सदस्य: श्री. अतिश मालेकर</b><br><a href="tel:8149353329" class="call">📞 81493 53329</a></p>
@@ -75,15 +75,15 @@ td, th { border-bottom: 1px solid #ddd; padding: 6px 4px; text-align: left; }
 <h2>🗺️ ६. ग्रामपंचायत नकाशा व चतुःसीमा</h2>
 <p><b>⬆️ उत्तर:</b> शेणवई व झोळंबे | <b>⬇️ दक्षिण:</b> उसर व रोहा शहर<br>
 <b>➡️ पूर्व:</b> खारापाटी | <b>⬅️ पश्चिम:</b> आरे बुद्रुक व तळवली</p>
-<a href="https://google.com" class="btn">📍 गुगल नकाशावर गाव पहा</a>
-<a href="https://bhuverify.in" class="btn">📐 आरे बुद्रुक गट/सर्व्हे नंबर नकाशा</a>
+<a href="https://google.com" target="_blank" class="btn">📍 Google Maps वर गाव पहा</a>
+<a href="https://bhuverify.in" target="_blank" class="btn">📐 आरे बुद्रुक गट/सर्व्हे नंबर नकाशा</a>
 </div>
 
 <div class="box">
 <h2>🗳️ ७. निवडणूक व मतदार यादी</h2>
 <p><b>मागील निवडणूक:</b> डिसेंबर २०२२ | <b>पुढील निवडणूक:</b> २०२७</p>
-<a href="https://maharashtra.gov.in" class="btn">📑 ६ गावांची मतदार यादी डाउनलोड करा</a>
-<a href="https://eci.gov.in" class="btn">🔍 मतदार यादीत नाव शोधा (EPIC)</a>
+<a href="https://maharashtra.gov.in" target="_blank" class="btn">📑 ६ गावांची मतदार यादी डाउनलोड करा</a>
+<a href="https://eci.gov.in" target="_blank" class="btn">🔍 मतदार यादीत नाव शोधा (EPIC)</a>
 </div>
 
 <div class="box">
@@ -102,7 +102,8 @@ td, th { border-bottom: 1px solid #ddd; padding: 6px 4px; text-align: left; }
 <div class="box">
 <h2>🛠️ ९. ॲप अभिप्राय व तांत्रिक मदत</h2>
 <p>ॲपमध्ये काही बिघाड असल्यास किंवा सुधारणा सुचवायची असल्यास संपर्क करा:</p>
-<a href="https://whatsapp.com्कार, 'सुजल नागरिक' ॲपबाबत अभिप्राय:" class="btn">💬 WhatsApp वर कळवा (भावेश पाखर)</a>
+<a href="https://wa.me" target="_blank" class="btn">💬 WhatsApp वर कळवा (भावेश पाखर)</a>
+<a href="tel:8657610441" class="call">📞 थेट कॉल: 8657610441</a>
 </div>
 
 </body>
