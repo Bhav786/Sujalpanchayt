@@ -5,148 +5,160 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>सुजल नागरिक, सफल पंचायत</title>
     <style>
-        :root { --primary: #1b5e20; --secondary: #2e7d32; --accent: #ff8f00; --danger: #c62828; --bg: #f4f7f5; --card-bg: #ffffff; --text: #1f2937; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
-        body { background-color: var(--bg); color: var(--text); padding-bottom: 50px; }
-        header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 16px 16px 26px 16px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); text-align: center; }
-        .lang-bar { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 10px; }
-        .lang-btn { background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.5); padding: 4px 10px; border-radius: 14px; font-size: 12px; font-weight: bold; cursor: pointer; }
-        .lang-btn.active { background: #ffffff; color: var(--primary); }
+        body { background-color: #f4f7f5; color: #1f2937; padding-bottom: 40px; }
+        header { background: linear-gradient(135deg, #1b5e20, #2e7d32); color: white; padding: 20px 16px 26px 16px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
         header h1 { font-size: 22px; margin-bottom: 4px; }
         header p { font-size: 13px; opacity: 0.95; }
-        .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 12px; font-size: 11px; margin-top: 6px; }
-        .ticker-box { background: #fff8e1; border-left: 5px solid var(--accent); margin: -14px 16px 18px 16px; padding: 10px 14px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); font-size: 13px; font-weight: 600; color: #5d4037; }
+        .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 12px; font-size: 11px; margin-top: 6px; }
+        .ticker { background: #fff8e1; border-left: 5px solid #ff8f00; margin: -14px 16px 16px 16px; padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: bold; color: #5d4037; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
         .container { padding: 0 16px; max-width: 500px; margin: auto; }
-        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
-        .card { background: var(--card-bg); padding: 16px 10px; border-radius: 16px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.06); cursor: pointer; border: 1px solid #e5e7eb; transition: transform 0.1s; }
-        .card:active { transform: scale(0.97); }
-        .card.full-width { grid-column: span 2; background: #e8f5e9; border: 1px solid #a5d6a7; }
-        .card.alert-card { grid-column: span 2; background: #ffebee; border: 1px solid #ef9a9a; }
-        .card.alert-card h3 { color: var(--danger); }
-        .card.market-card { grid-column: span 2; background: #fff3e0; border: 1px solid #ffcc80; }
-        .card.market-card h3 { color: #e65100; }
-        .card.feedback-card { grid-column: span 2; background: #ede7f6; border: 1px solid #b39ddb; }
-        .card.feedback-card h3 { color: #4527a0; }
-        .icon { font-size: 30px; margin-bottom: 6px; display: block; }
-        .card h3 { font-size: 15px; color: var(--primary); margin-bottom: 3px; }
-        .card p { font-size: 11px; color: #4b5563; }
-        .section-box { background: var(--card-bg); padding: 16px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: none; margin-bottom: 16px; border: 1px solid #e0e0e0; }
-        .section-box.active { display: block; }
-        .section-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 12px; }
-        .close-btn { background: #e5e7eb; border: none; padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
-        .info-item { background: #f9fafb; padding: 12px; border-radius: 10px; margin-bottom: 10px; border-left: 4px solid var(--secondary); font-size: 13px; line-height: 1.6; }
-        .danger-item { background: #fff5f5; border-left: 4px solid var(--danger); }
-        .weather-item { background: #e3f2fd; border-left: 4px solid #1565c0; }
-        .market-item { background: #fff8e1; border-left: 4px solid #ef6c00; }
-        .compass-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
-        .compass-box { background: #f1f8e9; padding: 10px; border-radius: 10px; border: 1px solid #c5e1a5; font-size: 12px; }
-        .compass-box b { color: var(--primary); display: block; font-size: 13px; margin-bottom: 2px; }
-        .map-frame { width: 100%; height: 240px; border: 1px solid #c5e1a5; border-radius: 12px; margin-top: 8px; }
-        .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-        .stat-box { background: #f1f8e9; padding: 10px; border-radius: 10px; text-align: center; border: 1px solid #c5e1a5; }
-        .stat-box b { font-size: 16px; color: var(--primary); display: block; }
-        .stat-box span { font-size: 11px; color: #4b5563; }
-        .action-btn { display: block; width: 100%; background: var(--primary); color: white; text-align: center; padding: 12px; border-radius: 10px; text-decoration: none; font-weight: bold; margin-top: 10px; font-size: 14px; }
-        .gov-link { display: flex; justify-content: space-between; align-items: center; background: #f1f8e9; padding: 11px 12px; border-radius: 10px; margin-bottom: 8px; text-decoration: none; color: #1b5e20; font-weight: bold; font-size: 13px; border: 1px solid #c5e1a5; }
-        .gov-link span { font-size: 11px; color: #558b2f; font-weight: normal; display: block; }
-        .cat-title { font-size: 13px; font-weight: bold; color: #e65100; margin: 12px 0 6px 0; text-transform: uppercase; }
-        .btn-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
-        .mini-btn { display: inline-block; background: #e8f5e9; color: var(--primary); padding: 5px 10px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 12px; border: 1px solid #c8e6c9; }
-        .red-btn { background: #ffebee; color: var(--danger); border-color: #ffcdd2; }
-        .wa-btn { background: #e0f2f1; color: #00695c; border-color: #b2dfdb; }
-        table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
-        th, td { border-bottom: 1px solid #e5e7eb; padding: 8px 4px; text-align: left; }
-        th { color: var(--primary); }
+        
+        /* Accordion / उघडणारे विभाग */
+        details { background: #ffffff; border-radius: 14px; margin-bottom: 12px; box-shadow: 0 3px 8px rgba(0,0,0,0.06); border: 1px solid #e5e7eb; overflow: hidden; }
+        summary { padding: 16px; font-size: 15px; font-weight: bold; color: #1b5e20; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: "▼"; font-size: 12px; color: #6b7280; }
+        details[open] summary::after { content: "▲"; }
+        details[open] summary { border-bottom: 1px solid #eee; background: #f1f8e9; }
+        .content { padding: 14px; font-size: 13px; line-height: 1.6; }
+
+        /* विशेष रंग */
+        details.red-box summary { background: #ffebee; color: #c62828; }
+        details.orange-box summary { background: #fff3e0; color: #e65100; }
+        details.purple-box summary { background: #ede7f6; color: #4527a0; }
+
+        .item { background: #f9fafb; padding: 10px 12px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #2e7d32; }
+        .btn { display: block; width: 100%; background: #1b5e20; color: white; text-align: center; padding: 11px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 8px; font-size: 14px; }
+        .btn-orange { background: #e65100; }
+        .btn-blue { background: #1565c0; }
+        .mini { display: inline-block; background: #e8f5e9; color: #1b5e20; padding: 5px 10px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 12px; margin: 4px 4px 0 0; border: 1px solid #c8e6c9; }
+        .mini-wa { background: #e0f2f1; color: #00695c; border-color: #b2dfdb; }
+        .mini-red { background: #ffebee; color: #c62828; border-color: #ffcdd2; }
+        .cat { font-weight: bold; color: #e65100; margin: 10px 0 6px 0; font-size: 13px; }
+        .link-row { display: block; background: #f1f8e9; padding: 10px; border-radius: 8px; margin-bottom: 6px; text-decoration: none; color: #1b5e20; font-weight: bold; border: 1px solid #c5e1a5; }
+        table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+        th, td { border-bottom: 1px solid #e5e7eb; padding: 7px 4px; text-align: left; }
+        iframe { width: 100%; height: 220px; border: 1px solid #ccc; border-radius: 10px; margin-top: 8px; }
     </style>
 </head>
 <body>
 
 <header>
-    <div class="lang-bar">
-        <button type="button" id="btn-mr" class="lang-btn active" onclick="changeLanguage('mr')">मराठी</button>
-        <button type="button" id="btn-hi" class="lang-btn" onclick="changeLanguage('hi')">हिंदी</button>
-        <button type="button" id="btn-en" class="lang-btn" onclick="changeLanguage('en')">English</button>
-    </div>
-    <h1 id="appTitle">सुजल नागरिक, सफल पंचायत</h1>
-    <p id="appSub">ग्रुप ग्रामपंचायत आरे-बुद्रुक (ता. रोहा, जि. रायगड)</p>
+    <h1>सुजल नागरिक, सफल पंचायत</h1>
+    <p>ग्रुप ग्रामपंचायत आरे-बुद्रुक (ता. रोहा, जि. रायगड)</p>
     <span class="badge">LGD Code: 259299 | ६ गावे (एकूण लोकसंख्या: २२९२)</span>
 </header>
 
-<div class="ticker-box" id="noticeTicker">
-    📢 महत्त्वाची सूचना: खालील कोणत्याही बटनावर क्लिक करा—त्याची सविस्तर माहिती लगेच खाली उघडेल.
+<div class="ticker">
+    📢 सूचना: खालील कोणत्याही पट्टीवर बोट दाबा—त्याची संपूर्ण माहिती लगेच तिथेच उघडेल!
 </div>
 
 <div class="container">
-    <div class="grid">
-        <!-- १. आपत्कालीन व दैनंदिन सेवा -->
-        <div class="card alert-card" onclick="openSection('secUtilities')">
-            <span class="icon">🚨</span>
-            <h3 id="btnUtilTitle">आपत्कालीन व दैनंदिन सेवा (पाणी, वीज, आग, हवामान)</h3>
-            <p id="btnUtilSub">पाणी सोडण्याची वेळ, वायरमन, फायर ब्रिगेड (रोहा) व हवामान सतर्कता</p>
-        </div>
 
-        <!-- २. ग्राम-बाजार (नवीन) -->
-        <div class="card market-card" onclick="openSection('secMarket')">
-            <span class="icon">🛍️</span>
-            <h3 id="btnMarketTitle">ग्राम-बाजार व घरपोच सेवा (Free Delivery)</h3>
-            <p id="btnMarketSub">हॉटेल, वडापाव गाडी, किराणा, मेडिकल व स्थानिक व्यवसाय</p>
+    <!-- १. आपत्कालीन व दैनंदिन सेवा -->
+    <details class="red-box">
+        <summary>🚨 १. आपत्कालीन व दैनंदिन सेवा (पाणी, वीज, आग, हवामान)</summary>
+        <div class="content">
+            <div class="cat">💧 पाणीपुरवठा वेळापत्रक व जलसुरक्षक</div>
+            <div class="item">
+                <b>पाणी सोडण्याची वेळ:</b> सकाळी ०७:०० ते ०९:०० / संध्याकाळी ०५:०० ते ०७:००<br>
+                <b>जलसुरक्षक:</b> नाव व नंबर लवकरच अपडेट होईल<br>
+                तक्रारीसाठी ग्रामपंचायत सचिव: <a href="tel:8983374545">89833 74545</a>
+            </div>
+            <div class="cat">⚡ वीजपुरवठा व वायरमन (MSEB रोहा)</div>
+            <div class="item">
+                <b>महावितरण २४x७ टोल-फ्री:</b> 1912 / 1800-233-3435<br>
+                <a href="tel:1912" class="mini">📞 1912 कॉल</a>
+                <a href="tel:18002333435" class="mini">📞 टोल-फ्री</a>
+                <a href="tel:02250897100" class="mini">📲 मिस्ड कॉल</a>
+            </div>
+            <div class="cat">🚒 आग लागल्यास तातडीची मदत (Fire Brigade)</div>
+            <div class="item" style="border-left-color:#c62828; background:#fff5f5;">
+                <b>MIDC फायर स्टेशन, धाटाव (ता. रोहा):</b> 02194-263600<br>
+                <a href="tel:101" class="mini mini-red">🚒 101 अग्निशमन</a>
+                <a href="tel:02194263600" class="mini mini-red">📞 धाटाव फायर स्टेशन</a>
+                <a href="tel:112" class="mini mini-red">🚓 112 पोलीस</a>
+            </div>
+            <div class="cat">🌦️ हवामान अंदाज व सतर्कता</div>
+            <div class="item" style="border-left-color:#1565c0; background:#e3f2fd;">
+                • मुसळधार पावसात नदी-नाल्याकाठी सतर्क राहावे.<br>
+                • उन्हाळ्यात डोंगर व शेताजवळ कचरा जाळू नये (वणवा टाळा).
+                <a href="https://imd.gov.in" class="btn btn-blue">🌤️ हवामान विभागाचा अंदाज पहा</a>
+            </div>
         </div>
+    </details>
 
-        <!-- ३. शासकीय सेवा व ॲप्स -->
-        <div class="card full-width" onclick="openSection('secGovApps')">
-            <span class="icon">🏛️</span>
-            <h3 id="btnGovTitle">शासकीय सेवा व ॲप्स (शेतकरी व नागरिक)</h3>
-            <p id="btnGovSub">७/१२ उतारा, PM-Kisan, MahaDBT, आपले सरकार, डिजीलॉकर</p>
+    <!-- २. ग्राम-बाजार (घरपोच सेवा) -->
+    <details class="orange-box">
+        <summary>🛍️ २. ग्राम-बाजार व घरपोच सेवा (Free Delivery)</summary>
+        <div class="content">
+            <p>आपल्या गावातील हॉटेल, वडापाव गाडी, किराणा व मेडिकल दुकानांतून घरपोच सेवा मिळवा:</p>
+            <div class="cat">🍔 हॉटेल व वडापाव सेंटर</div>
+            <div class="item">
+                <b>गावातील हॉटेल / वडापाव गाडी (नोंदणी सुरू)</b><br>
+                वेळ: सकाळी ०८:०० ते रात्री ०८:०० (मोफत घरपोच सेवा)
+            </div>
+            <div class="cat">🛒 किराणा व मेडिकल स्टोअर</div>
+            <div class="item">
+                <b>किराणा व औषधे घरपोच सेवा (नोंदणी सुरू)</b>
+            </div>
+            <a href="https://whatsapp.com्कार, मला माझे दुकान / व्यवसाय 'सुजल नागरिक' ॲपच्या ग्राम-बाजारमध्ये जोडायचा आहे:" class="btn btn-orange">➕ तुमचा व्यवसाय / दुकान मोफत जोडा</a>
         </div>
+    </details>
 
-        <!-- ४. ग्रामपंचायत नकाशा -->
-        <div class="card" onclick="openSection('secMap')">
-            <span class="icon">🗺️</span>
-            <h3 id="btnMapTitle">ग्रामपंचायत नकाशा</h3>
-            <p id="btnMapSub">चतुःसीमा (उत्तर-दक्षिण) व नकाशा</p>
+    <!-- ३. शासकीय सेवा व ॲप्स -->
+    <details>
+        <summary>🏛️ ३. शासकीय सेवा व ॲप्स (शेतकरी व नागरिक)</summary>
+        <div class="content">
+            <div class="cat">🌾 शेतकरी व जमीन सेवा</div>
+            <a href="https://mahabhumi.gov.in" class="link-row">📄 महाभूलेख (७/१२ व ८-अ उतारा) ➔</a>
+            <a href="https://pmkisan.gov.in" class="link-row">🌱 पीएम-किसान सन्मान निधी (PM-KISAN) ➔</a>
+            <a href="https://maharashtra.gov.in" class="link-row">🚜 महाडीबीटी (MahaDBT शेतकरी व विद्यार्थी) ➔</a>
+            <div class="cat">🏢 ग्रामपंचायत पोर्टल्स</div>
+            <a href="https://egramswaraj.gov.in" class="link-row">📊 ई-ग्रामस्वराज (निधी व कामे) ➔</a>
+            <a href="https://meripanchayat.gov.in" class="link-row">🏘️ मेरी पंचायत (ग्रामसभा व माहिती) ➔</a>
+            <div class="cat">🪪 दाखले व कागदपत्रे</div>
+            <a href="https://mahaonline.gov.in" class="link-row">🏛️ आपले सरकार पोर्टल (दाखले व तक्रारी) ➔</a>
+            <a href="https://umang.gov.in" class="link-row">📱 उमंग पोर्टल (रेशन कार्ड, PF, गॅस) ➔</a>
+            <a href="https://digilocker.gov.in" class="link-row">🔐 डिजीलॉकर (आधार, पॅन, लायसन्स) ➔</a>
         </div>
+    </details>
 
-        <!-- ५. समस्या नोंदवा -->
-        <div class="card" onclick="openSection('secComplaint')">
-            <span class="icon">📝</span>
-            <h3 id="btn1Title">समस्या नोंदवा</h3>
-            <p id="btn1Sub">पाणी, रस्ते, वीज तक्रार</p>
+    <!-- ४. समस्या नोंदवा -->
+    <details>
+        <summary>📝 ४. गावातील समस्या / तक्रार नोंदवा</summary>
+        <div class="content">
+            <p>पाणी, रस्ता, पथदिवे किंवा स्वच्छतेची समस्या फोटोसह नोंदवा:</p>
+            <a href="https://google.com" class="btn">📝 तक्रार फॉर्म उघडा</a>
         </div>
+    </details>
 
-        <!-- ६. ग्रामपंचायत पदाधिकारी -->
-        <div class="card" onclick="openSection('secReps')">
-            <span class="icon">👥</span>
-            <h3 id="btn2Title">ग्रामपंचायत पदाधिकारी</h3>
-            <p id="btn2Sub">सरपंच, सचिव व सदस्य संपर्क</p>
+    <!-- ५. ग्रामपंचायत नकाशा व चतुःसीमा -->
+    <details>
+        <summary>🗺️ ५. ग्रामपंचायत नकाशा व चतुःसीमा</summary>
+        <div class="content">
+            <div class="item">
+                <b>⬆️ उत्तर व ईशान्य:</b> शेणवई (३.५ कि.मी.) व झोळंबे (१.५ कि.मी.)<br>
+                <b>⬇️ दक्षिण व आग्नेय:</b> उसर (१.५ कि.मी.), खारगाव व रोहा शहर<br>
+                <b>➡️ पूर्व दिशा:</b> खारापाटी (२.३ कि.मी.)<br>
+                <b>⬅️ पश्चिम व नैऋत्य:</b> आरे बुद्रुक (१.६ कि.मी.) व तळवली तर्फ घोसाळे
+            </div>
+            <iframe src="https://google.com"></iframe>
+            <a href="https://bhuverify.in" class="btn">📐 आरे बुद्रुक गट/सर्व्हे नंबर नकाशा</a>
         </div>
+    </details>
 
-        <!-- ७. निवडणूक व मतदार यादी -->
-        <div class="card" onclick="openSection('secElection')">
-            <span class="icon">🗳️</span>
-            <h3 id="btnElecTitle">निवडणूक व मतदार यादी</h3>
-            <p id="btnElecSub">६ गावांची मतदार यादी, बूथ व निकाल</p>
-        </div>
-
-        <!-- ८. विकासकामे व निधी -->
-        <div class="card" onclick="openSection('secWorks')">
-            <span class="icon">🏗️</span>
-            <h3 id="btn3Title">विकासकामे व निधी</h3>
-            <p id="btn3Sub">ई-ग्रामस्वराज व मेरी पंचायत</p>
-        </div>
-
-        <!-- ९. ६ गावे व संपर्क -->
-        <div class="card" onclick="openSection('secVillages')">
-            <span class="icon">🏘️</span>
-            <h3 id="btn4Title">६ गावे व संपर्क</h3>
-            <p id="btn4Sub">लोकसंख्या व आपत्कालीन नंबर</p>
-        </div>
-
-        <!-- १०. ॲप अभिप्राय आणि तांत्रिक दुरुस्ती -->
-        <div class="card feedback-card" onclick="openSection('secFeedback')">
-            <span class="icon">🛠️</span>
-            <h3 id="btnFeedTitle">ॲप अभिप्राय व तांत्रिक दुरुस्ती (Feedback)</h3>
-            <p id="btnFeedSub">ॲपमध्ये काही बिघाड असल्यास किंवा नवीन सुधारणा सुचवण्यासाठी येथे संपर्क करा</p>
-        </div>
-    </div>
-
-    
+    <!-- ६. ग्रामपंचायत पदाधिकारी व संपर्क -->
+    <details>
+        <summary>👥 ६. ग्रामपंचायत पदाधिकारी व संपर्क</summary>
+        <div class="content">
+            <div class="item">
+                <b>सरपंच: श्री. राजेंद्र एकनाथ मालेकर</b> (88062 77060)<br>
+                <a href="tel:8806277060" class="mini">📞 कॉल</a>
+                <a href="https://whatsapp.com" class="mini mini-wa">💬 WhatsApp</a>
+                <a href="mailto:rajendramalekar274@gmail.com" class="mini">✉️ ईमेल</a>
+            </div>
+            <div class="item">
+                <b>सचिव (ग्रामसेवक): सौ. प्रिया जगदीश कुंदे</b> (89833 74545)<br>
+                
